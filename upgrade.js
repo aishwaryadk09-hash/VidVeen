@@ -95,7 +95,7 @@ function renderMine() {
   el.innerHTML = list.length ? '<div class="card"><h3>Sent from this device</h3>' + list.map(x => {
     const letter = x.table === 'private_letters';
     const text = x.message || x.body || x.reason || 'Team ' + cap(x.choice);
-    return `<div class="item"><b>${esc(x.name)}</b>${letter ? ' (private letter)' : ` (${x.status})`}<p>${esc(text.slice(0, 120))}</p>${letter || canDel(x) ? delBtn(x.table, x.id, x.video_path, 'prediction-videos') : ''}</div>`;
+    return `<div class="item"><b>${esc(x.name)}</b>${letter ? (x.is_public ? ` (public letter, ${x.status})` : ' (private letter)') : ` (${x.status})`}<p>${esc(text.slice(0, 120))}</p>${letter || canDel(x) ? delBtn(x.table, x.id, x.video_path, 'prediction-videos') : ''}</div>`;
   }).join('') + '</div>' : '';
 }
 function addDeletes(selector, list, table) {
@@ -183,5 +183,127 @@ actions.dropPhoto = async el => {
   if (error) return toast(error.message);
   await sb.storage.from('site-photos').remove([path]);
   await loadProfiles(); loadAdminTab();
+};
+
+/* ---------- public or private ---------- */
+const pick = def => `<label>Who can see this?</label><div class="radios">${[['public', 'Everyone (after approval)'], ['private', 'Private']].map(([v, l]) =>
+  `<label><input type="radio" name="who" value="${v}" ${v === def ? 'checked' : ''}><span class="g">${l}</span></label>`).join('')}</div>`;
+const isPublic = f => f.querySelector('[name=who]:checked').value === 'public';
+const predView = views.predictions, wishView = views.wishes;
+views.predictions = () => predView().replace('<p style="margin-top:16px">', pick('public') + '<p style="margin-top:16px">');
+views.wishes = () => wishView()
+  .replace('<p><button class="btn" type="submit">Leave a wish', pick('public') + '$&')
+  .replace('<p><button class="btn pink"', pick('private') + '$&')
+  .replace('Only Mum and Dad can read this. It never appears on the website.', 'Private letters can be read by you, Mum, Dad and the site administrator. Public ones appear here once approved.')
+  .replace('Send privately', 'Send letter');
+
+async function send(f, table, row) {
+  const { error } = await sb.from(table).insert({ ...row, is_public: isPublic(f) });
+  if (error) { toast('Could not send: ' + error.message); return false; }
+  toast(isPublic(f) ? 'Sent. It will appear once approved.' : 'Sent privately.');
+  f.reset(); loadMine(); return true;
+}
+forms.wishForm = f => send(f, 'guestbook_entries', { name: f.elements.wname.value.trim(), message: f.elements.message.value.trim() });
+forms.letterForm = f => send(f, 'private_letters', { name: f.elements.lname.value.trim(), to_whom: f.elements.to_whom.value, body: f.elements.body.value.trim() });
+forms.predForm = async f => {
+  const name = f.elements.pname.value.trim(), choice = (f.querySelector('[name=choice]:checked') || {}).value;
+  if (!name || !choice) return toast('Please add your name and pick Boy or Girl');
+  const button = f.querySelector('button[type=submit]'); button.disabled = true;
+  let video_path = null;
+  if (S.video) {
+    video_path = `${S.uid}/${crypto.randomUUID()}.${S.video.ext}`;
+    toast('Uploading your video, please keep this page open');
+    const up = await sb.storage.from('prediction-videos').upload(video_path, S.video.blob, { contentType: S.video.type });
+    if (up.error) { button.disabled = false; return toast('Video upload failed: ' + up.error.message); }
+  }
+  if (await send(f, 'predictions', { name, choice, reason: f.elements.reason.value.trim() || null, video_path })) actions.clearVid();
+  button.disabled = false;
+};
+
+const shared = table => sb.from(table).select('*').eq('status', 'approved').eq('is_public', true).order('created_at', { ascending: false });
+loadPredictions = async () => { const { data } = await shared('predictions'); if (data) S.predictions = data; };
+loadGuestbook = async () => { const { data } = await shared('guestbook_entries'); if (data) S.guestbook = data; };
+
+S.letters = [];
+async function loadLetters() { const { data } = await shared('private_letters'); if (data) S.letters = data; }
+function renderLetters() {
+  const book = $('#guestbook'); if (!book) return;
+  if (!$('#publetters')) book.insertAdjacentHTML('afterend', '<div id="publetters"></div>');
+  const el = $('#publetters'); if (!changed(el, S.letters)) return;
+  el.innerHTML = S.letters.map(l => `<div class="wish"><b>A letter from ${esc(l.name)}</b><span style="white-space:pre-wrap">${esc(l.body)}</span></div>`).join('');
+  addDeletes('#publetters .wish', S.letters, 'private_letters');
+}
+const profilesAndPhotos = loadProfiles;
+loadProfiles = async () => { await Promise.all([profilesAndPhotos(), loadLetters()]); };
+const liveBefore = renderLive;
+renderLive = () => { liveBefore(); renderLetters(); };
+const resyncBefore = resync;
+resync = async () => { await resyncBefore(); renderLetters(); };
+
+/* ---------- administrator sees everything sent ---------- */
+TABS.owner.push(['letters', 'Letters']);
+const lettersBefore = adminHtml.letters;
+adminHtml.letters = () => {
+  const box = document.createElement('div'); box.innerHTML = lettersBefore();
+  box.querySelectorAll('.item').forEach((item, i) => {
+    const l = S.admin.letters[i];
+    item.insertAdjacentHTML('afterbegin', `<span class="tag st-${l.is_public ? l.status : 'pending'}">${l.is_public ? 'Public, ' + l.status : 'Private'}</span>`);
+    if (l.is_public) item.insertAdjacentHTML('beforeend', ['approved', 'rejected'].map(s =>
+      `<button class="btn sm soft" data-act="setStatus" data-table="private_letters" data-id="${l.id}" data-s="${s}">${s === 'approved' ? 'Approve' : 'Reject'}</button> `).join(''));
+  });
+  return box.innerHTML;
+};
+const moderationBefore = adminHtml.moderation;
+adminHtml.moderation = () => {
+  const box = document.createElement('div'); box.innerHTML = moderationBefore();
+  const all = [...S.admin.preds, ...S.admin.wishes];
+  box.querySelectorAll('.item').forEach((item, i) => item.insertAdjacentHTML('afterbegin', `<small class="muted">${all[i].is_public ? 'Public' : 'Private: never shown on the site'}</small>`));
+  return box.innerHTML;
+};
+
+/* ---------- keep the light colours even if the browser forces dark mode ---------- */
+[['color-scheme', 'only light'], ['darkreader-lock', '']].forEach(([name, content]) => {
+  const m = document.createElement('meta'); m.name = name; m.content = content; document.head.append(m);
+});
+css.textContent += `
+:root{color-scheme:only light}
+#bg{position:fixed;inset:0;z-index:-1;background:center/cover no-repeat;transition:background-image 1.2s}
+body.has-bg main{background:#fffaf9d9;border-radius:28px;margin-top:20px;margin-bottom:20px}
+body.has-bg footer{background:#fffaf9d9}`;
+
+/* ---------- background pictures: administrator only ---------- */
+S.backgrounds = [];
+let slide = 0;
+const bg = document.createElement('div'); bg.id = 'bg'; document.body.prepend(bg);
+function showBackground() {
+  const p = S.backgrounds[slide % (S.backgrounds.length || 1)];
+  bg.style.backgroundImage = p ? `url("${photoUrl(p.path)}")` : 'none';
+  document.body.classList.toggle('has-bg', !!p);
+}
+setInterval(() => { if (S.backgrounds.length > 1) { slide++; showBackground(); } }, 8000);
+async function loadBackgrounds() {
+  const { data } = await sb.from('site_backgrounds').select('*').order('created_at');
+  if (data) { S.backgrounds = data; showBackground(); }
+}
+const profilesBeforeBg = loadProfiles;
+loadProfiles = async () => { await Promise.all([profilesBeforeBg(), loadBackgrounds()]); };
+TABS.owner.push(['bg', 'Background']);
+adminHtml.bg = () => `<form class="card" data-form="bgForm"><label>Add background pictures (JPG, PNG or WebP, up to 8 MB each). If you add several, they take turns.</label>
+  <input type="file" name="photos" multiple required accept="image/jpeg,image/png,image/webp"><p><button class="btn" type="submit">Upload</button></p></form>
+  <div class="album">${S.backgrounds.map(p => `<figure><img src="${esc(photoUrl(p.path))}" alt="Background">${delBtn('site_backgrounds', p.id, p.path, 'site-photos')}</figure>`).join('')}</div>`;
+forms.bgForm = async f => {
+  const button = f.querySelector('button'); button.disabled = true;
+  let failed = 0;
+  for (const file of f.elements.photos.files) {
+    const ext = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+    if (!ext || file.size > 8 * 1024 * 1024) { failed++; continue; }
+    const path = `bg/${crypto.randomUUID()}.${ext}`;
+    const up = await sb.storage.from('site-photos').upload(path, file, { contentType: file.type });
+    const row = up.error ? up : await sb.from('site_backgrounds').insert({ path });
+    if (row.error) failed++;
+  }
+  button.disabled = false;
+  toast(failed ? failed + ' picture(s) could not be uploaded' : 'Background added');
+  await loadBackgrounds(); loadAdminTab();
 };
 })();
