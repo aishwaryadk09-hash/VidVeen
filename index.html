@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+<title>Their Little One</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff8ee;--blush:#fde7e4;--yellow:#fff0b3;--pink:#f6b8cb;--pink-d:#cf5f89;--blue:#b7d7f1;--blue-d:#3f84bd;--ink:#4a3a3d;--muted:#8a7a7c;--card:#fffdf9;--line:#f0e3d6;--r:26px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);background:
+ radial-gradient(900px 500px at 8% -5%,var(--blush),transparent 60%),
+ radial-gradient(800px 500px at 100% 0%,#e6f1fb,transparent 55%),
+ radial-gradient(700px 500px at 50% 110%,var(--yellow),transparent 60%),var(--cream);
+ background-attachment:fixed;line-height:1.6;min-height:100vh}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,9vw,4.6rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+h3{font-size:1.25rem}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;padding:10px 18px}
+.brand{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:7px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap;color:var(--muted)}
+nav a.on{background:var(--yellow);color:var(--ink)}
+main{padding-top:26px;padding-bottom:50px;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:26px 0 10px}
+.hero-art{width:150px;margin:0 auto 6px;animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.eyebrow{color:var(--pink-d);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin:0 0 8px}
+.lead{max-width:560px;margin:0 auto 18px;color:var(--muted);font-size:1.08rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:0 10px 30px -18px rgba(120,80,70,.35);margin:22px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.linkcard{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px;transition:transform .2s,box-shadow .2s}
+.linkcard:hover{transform:translateY(-3px);box-shadow:0 14px 26px -16px rgba(120,80,70,.4)}
+.linkcard b{font-family:'Fraunces',serif;font-size:1.1rem;display:block}
+.linkcard span{color:var(--muted);font-size:.92rem}
+.pill{display:inline-block;background:var(--yellow);padding:6px 14px;border-radius:99px;font-weight:700;font-size:.9rem}
+.cd{display:flex;justify-content:center;gap:10px;margin:14px 0 6px}
+.cd div{background:var(--card);border:1px solid var(--line);border-radius:18px;min-width:70px;padding:10px 6px}
+.cd b{display:block;font-family:'Fraunces',serif;font-size:1.7rem}
+.cd small{color:var(--muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.when{color:var(--muted);font-size:.9rem;margin:4px 0}
+.banner{display:inline-block;margin:8px 0 14px;padding:12px 26px;border-radius:99px;font-family:'Fraunces',serif;font-size:1.4rem;text-decoration:none}
+.banner.boy,.t-boy{background:var(--blue)}.banner.girl,.t-girl{background:var(--pink)}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.vbtn{border:2px solid transparent;border-radius:22px;padding:18px 10px;font:700 1.05rem 'Nunito';cursor:pointer;transition:transform .15s,box-shadow .15s;color:var(--ink)}
+.vbtn.b{background:var(--blue)}.vbtn.g{background:var(--pink)}
+.vbtn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 18px -10px rgba(0,0,0,.3)}
+.vbtn:disabled{cursor:default;opacity:.55}.vbtn.mine{opacity:1;border-color:var(--ink)}
+.bar2{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--line)}
+.bar2 i{display:block;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.bar2 .b{background:var(--blue-d)}.bar2 .g{background:var(--pink-d)}
+.nums{display:flex;justify-content:space-between;font-weight:700;margin-top:8px}
+.muted{color:var(--muted)}
+label{display:block;font-weight:700;font-size:.9rem;margin:12px 0 5px}
+input[type=text],input[type=email],input[type=password],input[type=datetime-local],textarea,select{width:100%;font:inherit;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink-d);box-shadow:0 0 0 3px #f6b8cb55}
+textarea{min-height:96px;resize:vertical}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:99px;padding:11px 22px;font:700 .98rem 'Nunito';cursor:pointer;background:var(--ink);color:#fff;transition:transform .15s,opacity .15s}
+.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:wait}
+.btn.soft{background:var(--yellow);color:var(--ink)}.btn.pink{background:var(--pink);color:var(--ink)}.btn.blue{background:var(--blue);color:var(--ink)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.sm{padding:6px 14px;font-size:.85rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.radios{display:flex;gap:10px}
+.radios label{flex:1;margin:0;cursor:pointer}
+.radios input{position:absolute;opacity:0}
+.radios span{display:block;text-align:center;padding:12px;border-radius:16px;border:2px solid var(--line);font-weight:700}
+.radios input:checked+span.b{background:var(--blue);border-color:var(--blue-d)}
+.radios input:checked+span.g{background:var(--pink);border-color:var(--pink-d)}
+video{width:100%;border-radius:18px;background:#000;max-height:360px}
+[hidden]{display:none!important}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.pcard video{margin-bottom:10px}
+.tag{font-size:.78rem;font-weight:700;padding:3px 11px;border-radius:99px;display:inline-block}
+.tag.ok{background:var(--yellow)}
+.note{background:var(--blush);border-radius:16px;padding:12px 16px;font-size:.92rem}
+.wish{border-left:4px solid var(--pink);padding:6px 14px;margin:12px 0;background:#fff;border-radius:0 14px 14px 0}
+.wish b{display:block;font-size:.88rem;color:var(--muted)}
+.person{text-align:center}
+.photo{width:170px;height:170px;border-radius:50%;object-fit:cover;margin:0 auto 12px;display:block;border:5px solid #fff;box-shadow:0 8px 24px -10px rgba(0,0,0,.35)}
+.photo.ph{background:linear-gradient(135deg,var(--blush),var(--blue));display:grid;place-items:center;color:#fff;font-size:.8rem;font-weight:700}
+.photo.wide{width:100%;max-width:440px;height:260px;border-radius:26px}
+.person ul{text-align:left;padding-left:20px;margin:8px 0}
+.badge{display:inline-block;background:var(--yellow);padding:4px 14px;border-radius:99px;font-weight:700;font-size:.82rem;margin-bottom:8px}
+.stage{text-align:center;padding:40px 10px}
+.seal{width:140px;margin:0 auto 14px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.big{font-size:clamp(2.6rem,12vw,5.5rem);font-family:'Fraunces',serif;margin:0}
+.overlay{position:fixed;inset:0;z-index:100;display:grid;place-items:center;text-align:center;padding:20px;animation:fade .5s}
+.overlay.boy{background:linear-gradient(160deg,#dcecfa,#b7d7f1)}.overlay.girl{background:linear-gradient(160deg,#fde4ec,#f6b8cb)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+.tabs button{background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:99px;font:700 .9rem 'Nunito';cursor:pointer}
+.tabs button.on{background:var(--ink);color:#fff}
+.item{border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;background:#fff}
+.st-pending{background:var(--yellow)}.st-approved{background:#d6f0d9}.st-rejected{background:#f3d5d5}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:.92rem;word-break:break-word}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px 0 40px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:99px;opacity:0;transition:.3s;z-index:200;max-width:90vw;font-weight:600;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="bar"><a class="brand" href="#/home">Their Little One</a><nav id="nav"></nav></div></header>
+<main id="app" class="wrap"></main>
+<footer>Made with love by the family · <a href="#/admin">Parents' area</a></footer>
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<script>
+/* ============ PASTE YOUR SUPABASE DETAILS HERE (anon / publishable key only) ============ */
+const SUPABASE_URL = 'PASTE_PROJECT_URL_HERE';
+const SUPABASE_ANON_KEY = 'PASTE_ANON_PUBLIC_KEY_HERE';
+/* ======================================================================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 3200); };
+const cap = s => s ? s[0].toUpperCase() + s.slice(1) : '';
+
+if (SUPABASE_URL.startsWith('PASTE')) {
+  document.body.innerHTML = '<div style="max-width:520px;margin:15vh auto;padding:20px;font-family:sans-serif"><h2>Almost there</h2><p>Open <b>index.html</b> and paste your Supabase Project URL and anon key at the top of the script.</p></div>';
+  throw new Error('Supabase not configured');
+}
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+const S = {
+  uid: null, user: null, role: null,
+  settings: { title: 'Their Little One', intro: '', event_date: null, voting_open: true },
+  tally: { boy: 0, girl: 0 }, myVote: null,
+  revealed: false, result: null,
+  predictions: [], guestbook: [], profiles: {},
+  tab: null, admin: {}, video: null
+};
+
+/* ---------- art ---------- */
+const moonSvg = `<svg viewBox="0 0 160 140" fill="none"><path d="M96 22a46 46 0 1 0 30 82A52 52 0 0 1 96 22Z" fill="#fff0b3" stroke="#e9d27a" stroke-width="2"/><circle cx="38" cy="30" r="3" fill="#f6b8cb"/><circle cx="128" cy="40" r="2.5" fill="#b7d7f1"/><path d="M130 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#f6b8cb"/><path d="M26 70l1.6 4.4 4.4 1.6-4.4 1.6L26 82l-1.6-4.4L20 76l4.4-1.6z" fill="#b7d7f1"/><path d="M40 118c-8 0-12-5-12-9s5-8 10-7c2-6 12-7 16-1 7-1 11 4 10 9-1 4-5 8-11 8z" fill="#fff" stroke="#f0e3d6" stroke-width="2"/></svg>`;
+const sealSvg = `<svg viewBox="0 0 140 140" fill="none"><circle cx="70" cy="70" r="58" fill="#fff0b3"/><circle cx="70" cy="70" r="46" fill="#fff" stroke="#f0e3d6" stroke-width="2"/><text x="70" y="86" text-anchor="middle" font-family="Fraunces,serif" font-size="52" fill="#cf5f89">?</text></svg>`;
+
+/* ---------- loaders ---------- */
+async function loadSettings() { const { data } = await sb.from('site_settings').select('*').eq('id', 1).maybeSingle(); if (data) S.settings = data; }
+async function loadTally() { const { data } = await sb.from('vote_tally').select('boy,girl').eq('id', 1).maybeSingle(); if (data) S.tally = data; }
+async function loadMyVote() { const { data } = await sb.from('votes').select('choice').eq('user_id', S.uid).maybeSingle(); S.myVote = data ? data.choice : null; }
+async function loadReveal() {
+  const { data, error } = await sb.from('reveal_state').select('revealed').eq('id', 1).maybeSingle();
+  if (error || !data) return;   // keep what we had if the network blips
+  let result = null;
+  if (data.revealed) { const r = await sb.rpc('get_reveal_result'); if (r.error) return; result = r.data || null; }
+  S.revealed = data.revealed; S.result = result;
+}
+async function loadPredictions() { const { data } = await sb.from('predictions').select('*').eq('status', 'approved').order('created_at', { ascending: false }); if (data) S.predictions = data; }
+async function loadGuestbook() { const { data } = await sb.from('guestbook_entries').select('*').eq('status', 'approved').order('created_at', { ascending: false }); if (data) S.guestbook = data; }
+async function loadProfiles() { const { data } = await sb.from('parent_profiles').select('*'); if (data) { S.profiles = {}; data.forEach(p => S.profiles[p.key] = p); } }
+async function loadRole() {
+  S.role = null;
+  const u = S.user;
+  if (u && !u.is_anonymous && u.email) {
+    const { data } = await sb.from('user_roles').select('role').eq('email', u.email.toLowerCase()).maybeSingle();
+    S.role = data ? data.role : null;
+  }
+}
+
+/* ---------- signed video urls ---------- */
+const urlCache = {};
+async function videoUrl(path) {
+  const c = urlCache[path];
+  if (c && c.exp > Date.now()) return c.url;
+  const { data } = await sb.storage.from('prediction-videos').createSignedUrl(path, 3600);
+  if (!data) return null;
+  urlCache[path] = { url: data.signedUrl, exp: Date.now() + 50 * 60000 };
+  return data.signedUrl;
+}
+function hydrateVideos(root) {
+  root.querySelectorAll('video[data-path]').forEach(async v => { const u = await videoUrl(v.dataset.path); if (u) v.src = u; });
+}
+const photoUrl = p => p ? sb.storage.from('site-photos').getPublicUrl(p).data.publicUrl : null;
+
+/* ---------- date helpers ---------- */
+const fmt = (d, tz) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'full', timeStyle: 'short', timeZone: tz }).format(new Date(d));
+const toLocalInput = iso => { if (!iso) return ''; const d = new Date(iso), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`; };
+
+/* ---------- views ---------- */
+const NAV = [['home', 'Home'], ['predictions', 'Predictions'], ['wishes', 'Wishes'], ['parents', 'Meet the Parents'], ['reveal', 'The Reveal']];
+
+const views = {
+  home: () => `
+  <section class="hero">
+    <div class="hero-art">${moonSvg}</div>
+    <p class="eyebrow">A little celebration</p>
+    <h1 id="siteTitle"></h1>
+    <p class="lead" id="siteIntro"></p>
+    <div id="revealBanner"></div>
+    <div id="countdown"></div>
+  </section>
+  <section class="card"><h2>Team Boy vs Team Girl</h2><div id="vote"></div></section>
+  <section class="grid3">
+    <a class="linkcard" href="#/predictions"><b>Family predictions</b><span>Record your guess on video</span></a>
+    <a class="linkcard" href="#/wishes"><b>Wishes &amp; letters</b><span>Leave a wish or a private letter</span></a>
+    <a class="linkcard" href="#/parents"><b>Meet the parents</b><span>The two people behind it all</span></a>
+  </section>`,
+
+  predictions: () => `
+  <h2>Family predictions</h2>
+  <p class="muted">Tell us what you think, with a short video if you like. Parents approve each one before it appears below.</p>
+  <form class="card" id="predForm" autocomplete="off">
+    <label>Your name</label><input type="text" name="pname" maxlength="60" required>
+    <label>Your prediction</label>
+    <div class="radios">
+      <label><input type="radio" name="choice" value="boy"><span class="b">Boy</span></label>
+      <label><input type="radio" name="choice" value="girl"><span class="g">Girl</span></label>
+    </div>
+    <label>Why? (optional)</label><textarea name="reason" maxlength="500" placeholder="A hunch, a craving, an old story..."></textarea>
+    <label>Video (optional, keep it under a minute, 50 MB max)</label>
+    <div class="row">
+      <button type="button" class="btn soft sm" data-act="rec">Record here</button>
+      <button type="button" class="btn soft sm" data-act="stopRec" id="stopBtn" hidden>Stop</button>
+      <label class="btn ghost sm" style="margin:0;cursor:pointer">Upload or use camera<input type="file" id="vidFile" accept="video/mp4,video/webm,video/quicktime,video/*" hidden></label>
+      <button type="button" class="btn ghost sm" data-act="clearVid" id="clearVid" hidden>Remove</button>
+    </div>
+    <video id="vidPreview" playsinline controls hidden style="margin-top:12px"></video>
+    <p style="margin-top:16px"><button class="btn" type="submit">Send my prediction</button></p>
+  </form>
+  <h2>The gallery</h2><div id="gallery" class="grid2"></div>`,
+
+  wishes: () => `
+  <h2>Wishes &amp; letters</h2>
+  <div class="grid2">
+    <div>
+      <form class="card" id="wishForm" style="margin-top:0">
+        <h3>Public guestbook</h3>
+        <p class="muted">A kind wish for the baby. Shown here once the parents approve it.</p>
+        <label>Your name</label><input type="text" name="wname" maxlength="60" required>
+        <label>Your wish</label><textarea name="message" maxlength="500" required></textarea>
+        <p><button class="btn" type="submit">Leave a wish</button></p>
+      </form>
+      <div id="guestbook"></div>
+    </div>
+    <form class="card" id="letterForm" style="margin-top:0">
+      <h3>A private letter</h3>
+      <div class="note">Only Mum and Dad can read this. It never appears on the website.</div>
+      <label>Your name</label><input type="text" name="lname" maxlength="60" required>
+      <label>Write to</label>
+      <select name="to_whom"><option value="baby">The baby</option><option value="mum">Mum</option><option value="dad">Dad</option><option value="both">Mum &amp; Dad</option></select>
+      <label>Your letter</label><textarea name="body" maxlength="3000" style="min-height:190px" required></textarea>
+      <p><button class="btn pink" type="submit">Send privately</button></p>
+    </form>
+  </div>`,
+
+  parents: () => `<h2>Meet the Parents</h2><div id="parents"></div>`,
+  reveal: () => `<div class="card stage" id="revealStage"></div>`,
+  admin: () => `<h2>Parents' area</h2><div id="adminRoot"></div>`
+};
+
+/* ---------- part renderers ---------- */
+// Redraw only when something changed, so videos don't restart mid-play
+function changed(el, data) { const sig = JSON.stringify(data); if (el._sig === sig) return false; el._sig = sig; return true; }
+
+function renderSettings() {
+  const t = $('#siteTitle'); if (t) t.textContent = S.settings.title || 'Their Little One';
+  const i = $('#siteIntro'); if (i) i.textContent = S.settings.intro || '';
+  renderCountdown();
+}
+
+function renderCountdown() {
+  const el = $('#countdown'); if (!el) return;
+  const d = S.settings.event_date;
+  if (S.revealed) { el.innerHTML = ''; return; }
+  if (!d) { el.innerHTML = '<p class="when">Date coming soon</p>'; return; }
+  const ms = new Date(d) - Date.now();
+  const dates = `<p class="when">${esc(fmt(d, 'Asia/Dubai'))} in Dubai</p><p class="when">${esc(fmt(d, 'Asia/Kolkata'))} in India</p>`;
+  if (ms <= 0) { el.innerHTML = '<p class="pill">The big moment is here</p>' + dates; return; }
+  const s = Math.floor(ms / 1000), D = Math.floor(s / 86400), H = Math.floor(s % 86400 / 3600), M = Math.floor(s % 3600 / 60), X = s % 60;
+  el.innerHTML = `<div class="cd"><div><b>${D}</b><small>days</small></div><div><b>${H}</b><small>hours</small></div><div><b>${M}</b><small>mins</small></div><div><b>${X}</b><small>secs</small></div></div>` + dates;
+}
+setInterval(renderCountdown, 1000);
+
+function renderBanner() {
+  const el = $('#revealBanner'); if (!el) return;
+  el.innerHTML = S.revealed && S.result ? `<a class="banner ${esc(S.result)}" href="#/reveal">It's a ${cap(esc(S.result))}!</a>` : '';
+}
+
+function renderVote() {
+  const el = $('#vote'); if (!el) return;
+  const { boy, girl } = S.tally, t = boy + girl, pb = t ? Math.round(boy / t * 100) : 0, pg = t ? 100 - pb : 0;
+  const open = S.settings.voting_open && !S.revealed;
+  const dis = !open || S.myVote ? 'disabled' : '';
+  el.innerHTML = `
+    <div class="votes">
+      <button class="vbtn b ${S.myVote === 'boy' ? 'mine' : ''}" data-act="vote" data-v="boy" ${dis}>Team Boy</button>
+      <button class="vbtn g ${S.myVote === 'girl' ? 'mine' : ''}" data-act="vote" data-v="girl" ${dis}>Team Girl</button>
+    </div>
+    <div class="bar2"><i class="b" style="width:${pb}%"></i><i class="g" style="width:${pg}%"></i></div>
+    <div class="nums"><span>Boy: ${boy} · ${pb}%</span><span>Girl: ${girl} · ${pg}%</span></div>
+    <p class="muted" style="margin:10px 0 0">${S.revealed ? 'Final results' : !S.settings.voting_open ? 'Voting is closed for now' : S.myVote ? 'Thanks, your vote is in. Results update live.' : 'Pick a team. One vote each.'}</p>`;
+}
+
+function renderGallery() {
+  const form = $('#predForm'); if (form) form.hidden = S.revealed;   // no guessing after the answer is out
+  const el = $('#gallery'); if (!el || !changed(el, [S.predictions, S.revealed, S.result])) return;
+  if (!S.predictions.length) { el.innerHTML = '<p class="muted">Predictions will appear here once approved.</p>'; return; }
+  el.innerHTML = S.predictions.map(p => {
+    const right = S.revealed && S.result && p.choice === S.result;
+    return `<article class="pcard">
+      ${p.video_path ? `<video controls playsinline preload="metadata" data-path="${esc(p.video_path)}"></video>` : ''}
+      <div class="row" style="justify-content:space-between"><b>${esc(p.name)}</b>
+      <span><span class="tag ${p.choice === 'boy' ? 't-boy' : 't-girl'}">Team ${cap(esc(p.choice))}</span> ${right ? '<span class="tag ok">Called it ✓</span>' : ''}</span></div>
+      ${p.reason ? `<p style="margin:8px 0 0">${esc(p.reason)}</p>` : ''}</article>`;
+  }).join('');
+  hydrateVideos(el);
+}
+
+function renderGuestbook() {
+  const el = $('#guestbook'); if (!el || !changed(el, S.guestbook)) return;
+  el.innerHTML = S.guestbook.map(g => `<div class="wish"><b>${esc(g.name)}</b>${esc(g.message)}</div>`).join('');
+}
+
+function renderParents() {
+  const el = $('#parents'); if (!el || !changed(el, S.profiles)) return;
+  const facts = p => { const f = (p.fun_facts || []).filter(Boolean); return f.length ? `<ul style="display:inline-block">${f.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''; };
+  const person = k => {
+    const p = S.profiles[k] || {}, ph = photoUrl(p.photo_path);
+    return `<div class="card person" style="margin-top:0">
+      ${ph ? `<img class="photo" src="${esc(ph)}" alt="${esc(p.name)}">` : '<div class="photo ph">Photo coming soon</div>'}
+      <span class="badge">${esc(p.label)}</span><h3>${k === 'dad' ? 'This is Dad' : 'This is Mum'}: ${esc(p.name)}</h3>
+      ${p.intro ? `<p>${esc(p.intro)}</p>` : '<p class="muted">An introduction is on its way.</p>'}
+      ${facts(p)}</div>`;
+  };
+  const c = S.profiles.couple || {}, cph = photoUrl(c.photo_path);
+  el.innerHTML = `<div class="grid2">${person('dad')}${person('mum')}</div>
+    <div class="card person"><span class="badge">${esc(c.label || 'Their Little One')}</span><h2>${esc(c.name || 'Together')}</h2>
+    ${cph ? `<img class="photo wide" src="${esc(cph)}" alt="The couple">` : '<div class="photo wide ph">Photo coming soon</div>'}
+    ${c.intro ? `<p>${esc(c.intro)}</p>` : ''}
+    ${c.story ? `<p style="max-width:620px;margin:12px auto;white-space:pre-wrap">${esc(c.story)}</p>` : '<p class="muted">Their story is on its way.</p>'}
+    ${facts(c)}
+    ${c.message ? `<div class="note" style="max-width:620px;margin:12px auto">${esc(c.message)}</div>` : ''}</div>`;
+}
+
+function renderRevealStage() {
+  const el = $('#revealStage'); if (!el) return;
+  if (S.revealed && S.result) {
+    el.innerHTML = `<p class="eyebrow">The wait is over</p><p class="big">It's a ${cap(esc(S.result))}!</p>
+      <p class="lead">Thank you for being part of this.</p>
+      <p><a class="btn soft" href="#/predictions">See who called it</a> <a class="btn ghost" href="#/home">Final votes</a></p>`;
+  } else {
+    el.innerHTML = `<div class="seal">${sealSvg}</div><h2>Not yet...</h2>
+      <p class="lead">The result stays a secret until Mum and Dad reveal it during the cake cutting. Keep this page open and it will appear here by itself.</p>`;
+  }
+}
+
+function renderLive() { renderSettings(); renderBanner(); renderVote(); renderGallery(); renderGuestbook(); renderParents(); renderRevealStage(); }
+
+/* ---------- reveal overlay + confetti ---------- */
+function burst() {
+  if (!window.confetti) return;
+  const colors = S.result === 'boy' ? ['#b7d7f1', '#3f84bd', '#fff0b3', '#ffffff'] : ['#f6b8cb', '#cf5f89', '#fff0b3', '#ffffff'];
+  const end = Date.now() + 4000;
+  (function f() { confetti({ particleCount: 6, angle: 60, spread: 70, origin: { x: 0, y: .7 }, colors }); confetti({ particleCount: 6, angle: 120, spread: 70, origin: { x: 1, y: .7 }, colors }); if (Date.now() < end) requestAnimationFrame(f); })();
+  confetti({ particleCount: 160, spread: 120, origin: { y: .55 }, colors });
+}
+function showOverlay() {
+  if (!S.result) return;
+  const o = $('#overlay'); o.className = 'overlay ' + S.result; o.hidden = false;
+  o.innerHTML = `<div><p class="eyebrow">The moment is here</p><p class="big">It's a ${cap(esc(S.result))}!</p><p class="lead">Congratulations, Mum and Dad.</p><button class="btn" data-act="closeOverlay">Continue</button></div>`;
+  burst();
+}
+let seenReveal = false;
+function afterRevealCheck() {
+  if (S.revealed && !seenReveal) showOverlay();
+  if (!S.revealed) $('#overlay').hidden = true;
+  seenReveal = S.revealed;
+}
+
+/* ---------- router ---------- */
+function route() {
+  const r = (location.hash.replace(/^#\/?/, '') || 'home');
+  const key = views[r] ? r : 'home';
+  $('#nav').innerHTML = NAV.map(([k, l]) => `<a href="#/${k}" class="${k === key ? 'on' : ''}">${l}</a>`).join('');
+  S.video = null;
+  $('#app').innerHTML = views[key]();
+  window.scrollTo(0, 0);
+  renderLive();
+  if (key === 'admin') renderAdmin();
+}
+window.addEventListener('hashchange', route);
+
+/* ---------- actions & forms ---------- */
+const actions = {
+  closeOverlay() { $('#overlay').hidden = true; },
+  async vote(el) {
+    const { error } = await sb.from('votes').insert({ choice: el.dataset.v });
+    if (error) { toast(error.code === '23505' ? "You've already voted" : 'Voting is closed or something went wrong'); await loadMyVote(); }
+    else { S.myVote = el.dataset.v; toast('Vote counted'); }
+    await loadTally(); renderVote();
+  },
+  async rec() {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: true });
+      const mime = window.MediaRecorder && ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(m => MediaRecorder.isTypeSupported(m));
+      if (!mime) { stream.getTracks().forEach(t => t.stop()); return toast('Recording is not supported here, please use Upload'); }
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2500000 }), chunks = [];
+      const pv = $('#vidPreview'); pv.hidden = false; pv.controls = false; pv.muted = true; pv.srcObject = stream; pv.play();
+      rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+      rec.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        if (!pv.isConnected) return;   // visitor left the page
+        const type = mime.split(';')[0];
+        setVideo(new Blob(chunks, { type }), type);
+        $('#stopBtn').hidden = true;
+      };
+      actions._rec = rec; rec.start(); $('#stopBtn').hidden = false;
+      clearTimeout(actions._t); actions._t = setTimeout(() => rec.state === 'recording' && rec.stop(), 60000);
+    } catch (e) { toast('Camera or microphone was blocked'); }
+  },
+  stopRec() { if (actions._rec && actions._rec.state === 'recording') actions._rec.stop(); },
+  clearVid() { S.video = null; const pv = $('#vidPreview'); pv.srcObject = null; pv.removeAttribute('src'); pv.hidden = true; $('#clearVid').hidden = true; $('#vidFile').value = ''; },
+  async setStatus(el) {
+    const { error } = await sb.from(el.dataset.table).update({ status: el.dataset.s }).eq('id', el.dataset.id);
+    if (error) toast('Could not update: ' + error.message); else { toast('Updated'); await loadAdminTab(); }
+  },
+  async tab(el) { S.tab = el.dataset.t; await loadAdminTab(); },
+  async saveSecret() {
+    const g = $('#secretSel').value; if (!g) return toast('Choose Boy or Girl first');
+    const { error } = await sb.from('reveal_secret').upsert({ id: 1, gender: g });
+    toast(error ? error.message : 'Result saved privately');
+  },
+  async activate() {
+    if (!confirm('Reveal to EVERYONE right now?')) return;
+    const { error } = await sb.rpc('activate_reveal'); toast(error ? error.message : 'Revealed!');
+    if (!error) await loadAdminTab();
+  },
+  async resetReveal() {
+    if (!confirm('Hide the reveal again? Use this for rehearsals only.')) return;
+    const { error } = await sb.rpc('reset_reveal'); toast(error ? error.message : 'Reset'); await loadAdminTab();
+  },
+  async removeRole(el) {
+    if (!confirm('Remove access for ' + el.dataset.email + '?')) return;
+    const { error } = await sb.from('user_roles').delete().eq('email', el.dataset.email); toast(error ? error.message : 'Removed'); await loadAdminTab();
+  },
+  async signOut() { await sb.auth.signOut(); location.reload(); }
+};
+document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (el && actions[el.dataset.act]) actions[el.dataset.act](el, e); });
+
+const VIDEO_TYPES = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov' };
+function setVideo(blob, type) {
+  S.video = { blob, type, ext: VIDEO_TYPES[type] };
+  const pv = $('#vidPreview'); pv.srcObject = null; pv.src = URL.createObjectURL(blob); pv.controls = true; pv.muted = false; pv.hidden = false; $('#clearVid').hidden = false;
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'vidFile') return;
+  const f = e.target.files[0]; if (!f) return;
+  const ext = (f.name.split('.').pop() || '').toLowerCase();
+  const type = VIDEO_TYPES[f.type] ? f.type : ({ mp4: 'video/mp4', m4v: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime' })[ext];
+  if (!type) { e.target.value = ''; return toast('Please choose an MP4, MOV or WebM video'); }
+  if (f.size > 50 * 1024 * 1024) { e.target.value = ''; return toast('That video is over 50 MB'); }
+  setVideo(f, type);
+});
+
+const forms = {
+  async predForm(f) {
+    const el = f.elements, name = el.pname.value.trim(), choice = (f.querySelector('input[name=choice]:checked') || {}).value, reason = el.reason.value.trim();
+    if (!name || !choice) return toast('Please add your name and pick Boy or Girl');
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    let video_path = null;
+    if (S.video) {
+      if (S.video.blob.size > 50 * 1024 * 1024) { btn.disabled = false; return toast('Video is over 50 MB'); }
+      video_path = `${S.uid}/${crypto.randomUUID()}.${S.video.ext}`;
+      toast('Uploading your video, please keep this page open');
+      const up = await sb.storage.from('prediction-videos').upload(video_path, S.video.blob, { contentType: S.video.type });
+      if (up.error) { btn.disabled = false; return toast('Video upload failed: ' + up.error.message); }
+    }
+    const { error } = await sb.from('predictions').insert({ name, choice, reason: reason || null, video_path });
+    btn.disabled = false;
+    if (error) return toast('Could not send: ' + error.message);
+    f.reset(); actions.clearVid(); toast('Thank you! The parents will approve it soon.');
+  },
+  async wishForm(f) {
+    const { error } = await sb.from('guestbook_entries').insert({ name: f.elements.wname.value.trim(), message: f.elements.message.value.trim() });
+    if (error) return toast('Could not send: ' + error.message);
+    f.reset(); toast('Thank you! Your wish will appear once approved.');
+  },
+  async letterForm(f) {
+    const e = f.elements;
+    const { error } = await sb.from('private_letters').insert({ name: e.lname.value.trim(), to_whom: e.to_whom.value, body: e.body.value.trim() });
+    if (error) return toast('Could not send: ' + error.message);
+    f.reset(); toast('Sent privately. Only Mum and Dad can read it.');
+  },
+  async loginForm(f) {
+    const { error } = await sb.auth.signInWithPassword({ email: f.elements.email.value.trim(), password: f.elements.password.value });
+    if (error) return toast('Sign-in failed: ' + error.message);
+    location.reload();
+  },
+  async settingsForm(f) {
+    const e = f.elements;
+    const { error } = await sb.from('site_settings').update({
+      title: e.title.value.trim() || 'Their Little One', intro: e.intro.value.trim(),
+      event_date: e.event_date.value ? new Date(e.event_date.value).toISOString() : null,
+      voting_open: e.voting_open.checked, updated_at: new Date().toISOString()
+    }).eq('id', 1);
+    toast(error ? error.message : 'Saved. Everyone sees it now.');
+  },
+  async profForm(f) {
+    const e = f.elements, key = f.dataset.key, upd = { name: e.pname.value.trim(), label: e.label.value.trim(), intro: e.intro.value.trim(),
+      fun_facts: e.facts.value.split('\n').map(s => s.trim()).filter(Boolean), updated_at: new Date().toISOString() };
+    if (e.story) { upd.story = e.story.value.trim(); upd.message = e.message.value.trim(); }
+    const file = e.photo.files[0];
+    if (file) {
+      const ok = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[file.type];
+      if (!ok) return toast('Photo must be JPG, PNG or WebP');
+      if (file.size > 8 * 1024 * 1024) return toast('Photo is over 8 MB');
+      const path = `${key}-${Date.now()}.${ok}`;
+      const up = await sb.storage.from('site-photos').upload(path, file, { contentType: file.type });
+      if (up.error) return toast('Photo upload failed: ' + up.error.message);
+      upd.photo_path = path;
+    }
+    const { error } = await sb.from('parent_profiles').update(upd).eq('key', key);
+    toast(error ? error.message : 'Saved. Everyone sees it now.');
+  },
+  async roleForm(f) {
+    const { error } = await sb.from('user_roles').insert({ email: f.elements.email.value.trim().toLowerCase(), role: f.elements.role.value, added_by: S.user.email });
+    if (error) return toast(error.message); f.reset(); toast('Access added'); await loadAdminTab();
+  }
+};
+document.addEventListener('submit', e => { const h = forms[e.target.dataset.form || e.target.id]; if (h) { e.preventDefault(); h(e.target); } });
+
+/* ---------- admin ---------- */
+const TABS = {
+  owner: [['settings', 'Settings'], ['profiles', 'Profiles'], ['moderation', 'Approvals'], ['access', 'Access']],
+  parent: [['settings', 'Settings'], ['reveal', 'Reveal'], ['moderation', 'Approvals'], ['letters', 'Private letters'], ['profiles', 'Profiles']]
+};
+
+function renderAdmin() {
+  const root = $('#adminRoot'); if (!root) return;
+  if (!S.user || S.user.is_anonymous) {
+    root.innerHTML = `<form class="card" data-form="loginForm" style="max-width:420px"><p class="muted">Only for the expecting couple and the site administrator.</p>
+      <label>Email</label><input type="email" name="email" required autocomplete="username">
+      <label>Password</label><input type="password" name="password" required autocomplete="current-password">
+      <p><button class="btn" type="submit">Sign in</button></p></form>`;
+    return;
+  }
+  if (!S.role) {
+    root.innerHTML = `<div class="card"><p>This account (${esc(S.user.email)}) is not on the access list.</p><button class="btn ghost" data-act="signOut">Sign out</button></div>`;
+    return;
+  }
+  const tabs = TABS[S.role];
+  if (!S.tab || !tabs.some(t => t[0] === S.tab)) S.tab = tabs[0][0];
+  root.innerHTML = `<div class="row" style="justify-content:space-between"><span class="pill">${esc(S.user.email)} · ${S.role === 'owner' ? 'administrator' : 'parent'}</span><button class="btn ghost sm" data-act="signOut">Sign out</button></div>
+    <div class="tabs">${tabs.map(([k, l]) => `<button data-act="tab" data-t="${k}">${l}</button>`).join('')}</div><div id="adminBody"></div>`;
+  loadAdminTab();
+}
+
+async function loadAdminTab() {
+  const body = $('#adminBody'); if (!body || !S.role) return;
+  const t = S.tab, A = S.admin;
+  if (t === 'moderation') {
+    A.preds = (await sb.from('predictions').select('*').order('created_at', { ascending: false })).data || [];
+    A.wishes = (await sb.from('guestbook_entries').select('*').order('created_at', { ascending: false })).data || [];
+  } else if (t === 'letters') A.letters = (await sb.from('private_letters').select('*').order('created_at', { ascending: false })).data || [];
+  else if (t === 'reveal') { A.secret = (await sb.from('reveal_secret').select('gender').eq('id', 1).maybeSingle()).data; await loadReveal(); }
+  else if (t === 'access') A.roles = (await sb.from('user_roles').select('*').order('created_at')).data || [];
+  else if (t === 'profiles') await loadProfiles();
+  else if (t === 'settings') await loadSettings();
+  if (t !== S.tab) return;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  body.innerHTML = adminHtml[t]();
+  hydrateVideos(body);
+}
+
+const modItem = (table, x, extra) => `<div class="item"><div class="row" style="justify-content:space-between"><b>${esc(x.name)}</b><span class="tag st-${x.status}">${x.status}</span></div>
+  ${extra}<div class="row" style="margin-top:10px"><button class="btn sm soft" data-act="setStatus" data-table="${table}" data-id="${x.id}" data-s="approved">Approve</button>
+  <button class="btn sm ghost" data-act="setStatus" data-table="${table}" data-id="${x.id}" data-s="rejected">Reject</button>
+  <button class="btn sm ghost" data-act="setStatus" data-table="${table}" data-id="${x.id}" data-s="pending">Back to pending</button></div></div>`;
+
+const adminHtml = {
+  settings: () => `<form class="card" data-form="settingsForm" style="margin-top:0">
+    <label>Website title</label><input type="text" name="title" value="${esc(S.settings.title)}">
+    <label>Welcome message</label><textarea name="intro">${esc(S.settings.intro)}</textarea>
+    <label>Event date and time (in this device's timezone; leave empty until confirmed)</label><input type="datetime-local" name="event_date" value="${esc(toLocalInput(S.settings.event_date))}">
+    <label style="display:flex;gap:10px;align-items:center"><input type="checkbox" name="voting_open" ${S.settings.voting_open ? 'checked' : ''} style="width:auto"> Voting is open</label>
+    <p><button class="btn" type="submit">Save</button></p></form>`,
+
+  profiles: () => ['dad', 'mum', 'couple'].map(k => { const p = S.profiles[k] || {}, c = k === 'couple';
+    return `<form class="card" data-form="profForm" data-key="${k}" style="margin-top:0"><h3>${k === 'dad' ? 'This is Dad' : k === 'mum' ? 'This is Mum' : 'Together'}</h3>
+    <div class="grid2"><div><label>Name</label><input type="text" name="pname" value="${esc(p.name)}"></div><div><label>Label</label><input type="text" name="label" value="${esc(p.label)}"></div></div>
+    <label>${c ? 'Short intro (optional)' : 'Short introduction'}</label><textarea name="intro">${esc(p.intro)}</textarea>
+    <label>Fun facts (one per line)</label><textarea name="facts">${esc((p.fun_facts || []).join('\n'))}</textarea>
+    ${c ? `<label>Their story / pregnancy journey</label><textarea name="story">${esc(p.story)}</textarea><label>Personal message to the baby (optional)</label><textarea name="message">${esc(p.message)}</textarea>` : ''}
+    <label>Photo (JPG, PNG or WebP, up to 8 MB)</label><input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
+    <p><button class="btn" type="submit">Save</button></p></form>`; }).join(''),
+
+  moderation: () => `<h3>Predictions</h3>${(S.admin.preds || []).map(p => modItem('predictions', p,
+      `<span class="tag ${p.choice === 'boy' ? 't-boy' : 't-girl'}">Team ${cap(esc(p.choice))}</span>${p.reason ? `<p>${esc(p.reason)}</p>` : ''}${p.video_path ? `<video controls playsinline preload="metadata" data-path="${esc(p.video_path)}"></video>` : ''}`)).join('') || '<p class="muted">Nothing yet.</p>'}
+    <h3 style="margin-top:28px">Guestbook wishes</h3>${(S.admin.wishes || []).map(w => modItem('guestbook_entries', w, `<p>${esc(w.message)}</p>`)).join('') || '<p class="muted">Nothing yet.</p>'}`,
+
+  letters: () => (S.admin.letters || []).map(l => `<div class="item"><div class="row" style="justify-content:space-between"><b>From ${esc(l.name)}</b><span class="muted">to ${esc(l.to_whom === 'both' ? 'Mum & Dad' : l.to_whom)} · ${esc(new Date(l.created_at).toLocaleDateString())}</span></div><p style="white-space:pre-wrap">${esc(l.body)}</p></div>`).join('') || '<p class="muted">No letters yet.</p>',
+
+  reveal: () => `<div class="card" style="margin-top:0"><h3>The result</h3>
+    <p class="muted">Only parent accounts can see or set this here. It is never sent to visitors before you activate.</p>
+    ${S.revealed ? `<p class="pill">Revealed: ${cap(esc(S.result || ''))}</p><p><button class="btn ghost" data-act="resetReveal">Undo reveal (rehearsal only)</button></p>` : `
+    <label>Boy or Girl?</label><select id="secretSel"><option value="">Choose...</option><option value="boy" ${S.admin.secret && S.admin.secret.gender === 'boy' ? 'selected' : ''}>Boy</option><option value="girl" ${S.admin.secret && S.admin.secret.gender === 'girl' ? 'selected' : ''}>Girl</option></select>
+    <div class="row" style="margin-top:14px"><button class="btn soft" data-act="saveSecret">Save privately</button>
+    <button class="btn pink" data-act="activate">Reveal to everyone now</button></div>`}
+    </div>`,
+
+  access: () => `<div class="card" style="margin-top:0"><h3>Who has access</h3>
+    <table><tr><th>Email</th><th>Role</th><th></th></tr>${(S.admin.roles || []).map(r => `<tr><td>${esc(r.email)}</td><td>${r.role === 'owner' ? 'Administrator' : 'Parent'}</td><td><button class="btn sm ghost" data-act="removeRole" data-email="${esc(r.email)}">Remove</button></td></tr>`).join('')}</table>
+    <form data-form="roleForm"><label>Add an email</label><div class="row"><input type="email" name="email" required style="flex:2;min-width:200px"><select name="role" style="flex:1"><option value="parent">Parent (Mum or Dad)</option><option value="owner">Administrator (manages website and access)</option></select><button class="btn" type="submit">Add</button></div></form>
+    <p class="muted">Also create their login under Authentication → Users in Supabase, with a password.</p></div>`
+};
+
+/* ---------- live updates ---------- */
+function subscribe() {
+  const ch = sb.channel('live');
+  const on = (table, fn) => ch.on('postgres_changes', { event: '*', schema: 'public', table }, fn);
+  on('vote_tally', async () => { await loadTally(); renderVote(); });
+  on('site_settings', async () => { await loadSettings(); renderSettings(); renderVote(); });
+  on('reveal_state', async () => { await loadReveal(); renderBanner(); renderVote(); renderGallery(); renderRevealStage(); renderCountdown(); afterRevealCheck(); });
+  on('predictions', async () => { await loadPredictions(); renderGallery(); if (S.tab === 'moderation') loadAdminTab(); });
+  on('guestbook_entries', async () => { await loadGuestbook(); renderGuestbook(); if (S.tab === 'moderation') loadAdminTab(); });
+  on('parent_profiles', async () => { await loadProfiles(); renderParents(); });
+  on('private_letters', () => { if (S.tab === 'letters') loadAdminTab(); });
+  ch.subscribe();
+}
+
+// Catch up after a phone sleeps or loses signal (matters during the reveal)
+async function resync() {
+  if (!S.user || document.hidden) return;
+  await Promise.all([loadSettings(), loadTally(), loadReveal(), loadPredictions(), loadGuestbook(), loadProfiles()]);
+  renderSettings(); renderBanner(); renderVote(); renderGallery(); renderGuestbook(); renderParents(); renderRevealStage();
+  afterRevealCheck();
+}
+
+/* ---------- start ---------- */
+(async function init() {
+  let { data: { session } } = await sb.auth.getSession();
+  if (!session) {
+    const r = await sb.auth.signInAnonymously();
+    if (r.error) toast('Setup needed: enable anonymous sign-ins in Supabase');
+    session = r.data && r.data.session;
+  }
+  S.user = session ? session.user : null; S.uid = S.user ? S.user.id : null;
+  await Promise.all([loadSettings(), loadTally(), loadMyVote(), loadReveal(), loadPredictions(), loadGuestbook(), loadProfiles(), loadRole()]);
+  seenReveal = S.revealed;   // no pop-up for people arriving after the big moment
+  subscribe(); route();
+  setInterval(resync, 15000);
+  document.addEventListener('visibilitychange', resync);
+  window.addEventListener('online', resync);
+})();
+</script>
+</body>
+</html>
